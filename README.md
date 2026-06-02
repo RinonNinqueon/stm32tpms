@@ -62,11 +62,11 @@ Long press Menu on Home Screen to enter Main Menu.
 
 | Address  | Length | Data | Description |
 | -------- | ------ | ---- | ----------- |
-| 0x0000 | 4 | 0x54 0x50 0x4D 0x53 | "TPMS" Header |
-| 0x0004 | 1 | 24 | Preferences Marker |
-| 0x0005 | 6 | 0x00 0x00 0x0 0x00 0x00 0x00 | Preferences |
+| 0x0000   | 4 | 0x54 0x50 0x4D 0x53 | "TPMS" Header |
+| 0x0004   | 1 | 24 | Preferences Marker |
+| 0x0005   | 6 | 0x00 0x00 0x0 0x00 0x00 0x00 | Preferences |
 | -------- | ------ | ---- | ----------- |
-| 0x000B | 1 | 0x07 | ID Marker  |
+| 0x000B   | 1 | 0x07 | ID Marker  |
 | -------- | ------ | ---- | Summer ID set |
 | 0x000C   | 1 | 0x00 | Front Left |
 | 0x000D   | 4 | 0x00000000 | ID |
@@ -98,19 +98,19 @@ Long press Menu on Home Screen to enter Main Menu.
 | -------- | ------ | ---- | Address Table |
 | 0x0042   | 2 | 0x0044 | Protocol Address |
 | -------- | ------ | ---- | Protocol Description |
-| Addr + 0x00 | 1 | 0x00        | Protocl ID |
-| Addr + 0x01 | 1 | 0x00        | Decoder<br>0 = Manchester<br>1 = PCM (not implemented)  |
-| Addr + 0x02 | 1 | 0x09        | Packet Len |
-| Addr + 0x03 | 2 | 0x0000      | Freq High  |
-| Addr + 0x05 | 2 | 0x0000      | Freq Low   |
-| Addr + 0x07 | 47 | 0x00 - 0x00 | Registers  |
-| Addr + 0x36 | 32 | 0x00 - 0x00 | Name       |
-| Addr + 0x56 | 1 | 0x01 | Number of data fields |
+| Addr + 0x00 |  1 | 0x00        | Protocl ID |
+| Addr + 0x01 |  1 | 0x00        | Decoder<br>0 = Manchester<br>1 = PCM (not implemented)  |
+| Addr + 0x02 |  1 | 0x09        | Packet Length |
+| Addr + 0x03 |  2 | 0x0000      | Manchester High Level Length (ms)  |
+| Addr + 0x05 |  2 | 0x0000      | Manchester Low Level Length (ms)   |
+| Addr + 0x07 | 47 | 0x00 - 0x00 | CC1101 Registers  |
+| Addr + 0x36 | 32 | 0x00 - 0x00 | Protocol Name |
+| Addr + 0x56 |  1 | 0x01 | Number of data fields |
 | Field + 0x00 | 1 | 0x00 | Field bit length |
 | Field + 0x01 | 1 | 0x00 | Field destination & type<br>(field & 0xF0) >> 4 = destination<br>field & 0x0F = type |
 | Field + 0x02 | 1 | 0x00 | Expression length |
 | Field + 0x03 | Len | 0x00 | Expression |
-| Field + M | 1 | 0x00 | CRC1 type |
+| Field + M   | 1 | 0x00 | CRC1 type |
 | Field + M+1 | 1 | 0x00 | CRC1 start |
 | Field + M+2 | 1 | 0x00 | CRC1 length |
 | Field + M+3 | 1 | 0x00 | CRC2 type |
